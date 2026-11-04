@@ -73,3 +73,23 @@ cd ~/work/pipa-miniprogram
 这个失败和 WSL 无关——在 Windows 上同一天跑同样会挂（已核实）。
 
 改动后 WSL 与 Windows 两边都是 357/357 通过。
+
+## 六、Git 与 GitHub
+
+| 项 | 值 |
+| --- | --- |
+| 远程仓库 | https://github.com/aalandbartelt-cyber/pipa-teaching （private） |
+| 默认分支 | `main` |
+| 工具 | WSL 内 `gh` 2.97.0（`~/.local/bin/gh`），已 `gh auth setup-git` |
+
+日常流程：
+
+```bash
+cd ~/work/pipa-miniprogram
+git status                 # 看改动
+git add -A && git commit -m "feat: ..."
+git push                   # 已配置凭据，无需再登录
+./scripts/sync-to-windows.sh   # 需要预览时再同步到 Windows
+```
+
+`.gitignore` 排除了 `node_modules/`、`project.private.config.json`、`*.mp4`、`琵琶教学小程序开发流程_*.json`、`.workbuddy-ai/` 等。仓库里是 12MB 左右的代码与文档；演示视频和早期对话导出仍留在本地磁盘，需要的话可以后续用 Git LFS 补。
