@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "练琴打卡",
+  "usingComponents": {
+    "task-detail": "/components/task-detail/task-detail"
+  }
+}

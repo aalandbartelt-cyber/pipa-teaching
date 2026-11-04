@@ -1,0 +1,58 @@
+.score-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  background: rgba(43, 43, 43, 0.25);
+}
+
+.score-pop {
+  text-align: center;
+  animation: scorePop 1.6s ease-out forwards;
+}
+
+.score-points {
+  font-size: 110rpx;
+  font-weight: 700;
+  color: #F0C05A;
+  text-shadow: 0 6rpx 24rpx rgba(226, 169, 59, 0.55);
+  letter-spacing: 4rpx;
+}
+
+.score-label {
+  display: inline-block;
+  font-size: 28rpx;
+  color: #8C3B2E;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 32rpx;
+  padding: 12rpx 36rpx;
+  margin-top: 16rpx;
+  box-shadow: 0 6rpx 20rpx rgba(60, 40, 30, 0.15);
+}
+
+@keyframes scorePop {
+  0% {
+    opacity: 0;
+    transform: translateY(80rpx) scale(0.4);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1.15);
+  }
+  35% {
+    transform: translateY(0) scale(1);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-40rpx) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-140rpx) scale(0.9);
+  }
+}

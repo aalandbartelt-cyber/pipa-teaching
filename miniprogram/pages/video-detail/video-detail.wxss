@@ -1,0 +1,60 @@
+.video-wrapper {
+  padding: 24rpx;
+  background: linear-gradient(135deg, #F7F3EC 0%, #EDE7DA 100%);
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(140, 59, 46, 0.12);
+  margin: 24rpx 24rpx 0 24rpx;
+}
+
+.player { 
+  width: 100%; 
+  height: 422rpx; 
+  background: #2B2B2B;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.fake-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+}
+
+.play-btn {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fake-tip { color: rgba(255, 255, 255, 0.7); font-size: 24rpx; margin-top: 20rpx; }
+
+.detail-title { font-size: 34rpx; font-weight: 600; margin-bottom: 12rpx; }
+
+.like-box { text-align: center; padding: 8rpx 16rpx; }
+.like-box:active { opacity: 0.6; }
+.like-icon { font-size: 56rpx; }
+
+.watch-error { color: #8C3B2E; font-size: 24rpx; margin-top: 12rpx; }
+.watch-retry { display: inline-block; color: #8C3B2E; background: #F7F3EC; border-radius: 12rpx; padding: 10rpx 24rpx; margin-top: 12rpx; font-size: 24rpx; }
+.watch-line { font-size: 26rpx; margin-bottom: 20rpx; }
+.watch-group { margin-bottom: 20rpx; }
+
+.name-chip {
+  display: inline-block;
+  padding: 8rpx 24rpx;
+  margin: 0 12rpx 12rpx 0;
+  border-radius: 28rpx;
+  background: #F0EAE0;
+  color: #8A857C;
+  font-size: 24rpx;
+}
+
+.name-chip.watched { background: #E7EFE4; color: #4C8C4A; }

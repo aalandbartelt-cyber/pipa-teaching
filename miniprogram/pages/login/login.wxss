@@ -1,0 +1,181 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: #F7F3EC;
+}
+
+/* 底部装饰区：淡琵琶水印 + 金色分隔，填满剩余空间 */
+.login-deco {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding-bottom: 40rpx;
+}
+
+.deco-pipa {
+  width: 300rpx;
+  height: 400rpx;
+  opacity: 0.10;
+}
+
+.deco-orn {
+  display: flex;
+  align-items: center;
+  margin-top: 8rpx;
+}
+
+.login-spacer { flex: 1; }
+
+/* 主视觉：悬浮式深红渐变面板 + 琵琶立绘 */
+.login-hero {
+  position: relative;
+  height: 500rpx;
+  margin: 0 24rpx;
+  border-radius: 40rpx;
+  background: linear-gradient(165deg, #9A4536 0%, #8C3B2E 55%, #6E2B1D 100%);
+  overflow: hidden;
+  box-shadow: 0 12rpx 32rpx rgba(140, 59, 46, 0.25);
+}
+
+.hero-pipa {
+  position: absolute;
+  right: -30rpx;
+  bottom: -20rpx;
+  width: 330rpx;
+  height: 480rpx;
+}
+
+.hero-inner {
+  position: absolute;
+  left: 52rpx;
+  top: 100rpx;
+}
+
+.hero-logo {
+  width: 116rpx;
+  height: 116rpx;
+}
+
+.brand-name {
+  color: #F5EDDD;
+  font-size: 58rpx;
+  font-weight: 600;
+  letter-spacing: 12rpx;
+  margin-top: 18rpx;
+}
+
+.brand-orn {
+  display: flex;
+  align-items: center;
+  margin-top: 22rpx;
+}
+
+.orn-line { width: 64rpx; height: 2rpx; background: #C9A063; }
+.orn-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #C9A063;
+  margin: 0 14rpx;
+}
+
+/* 登录卡片叠在主视觉上 */
+.login-card {
+  position: relative;
+  z-index: 2;
+  margin-top: -90rpx;
+  text-align: center;
+}
+
+.welcome { font-size: 34rpx; font-weight: 600; }
+.welcome-sub { color: #8A857C; font-size: 24rpx; margin: 12rpx 0 36rpx; }
+
+.login-btn { margin: 0 24rpx; }
+.btn-loading { opacity: 0.6; }
+
+.privacy-tip { color: #B0A896; font-size: 22rpx; margin-top: 24rpx; }
+
+.agr-link { color: #8C3B2E; }
+
+/* 登记前必须勾选：阅读协议 + 未成年人已获监护人同意 */
+.agree-row {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 8rpx;
+  margin-bottom: 8rpx;
+}
+
+.agree-row:active { opacity: 0.8; }
+
+.agree-box {
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 34rpx;
+  text-align: center;
+  border: 2rpx solid #D8CDBD;
+  border-radius: 8rpx;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  margin-right: 14rpx;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.agree-on { background: #8C3B2E; border-color: #8C3B2E; }
+
+.agree-text {
+  flex: 1;
+  min-width: 0;
+  color: #8A857C;
+  font-size: 23rpx;
+  line-height: 1.6;
+}
+
+.role-pick { display: flex; margin-bottom: 28rpx; }
+
+.role-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28rpx 0 22rpx;
+  border-radius: 16rpx;
+  background: #F7F3EC;
+  border: 3rpx solid transparent;
+  margin-right: 20rpx;
+}
+.role-card:last-child { margin-right: 0; }
+
+.role-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  margin-bottom: 12rpx;
+}
+
+.ri-student { background: #F5EDDD; color: #9A7B3F; }
+.ri-teacher { background: #F3E8E6; color: #8C3B2E; }
+
+.role-name { font-size: 28rpx; color: #6B6559; }
+
+.role-on-student { border-color: #C9A063; background: #FDF9F0; }
+.role-on-teacher { border-color: #8C3B2E; background: #FBF3F1; }
+
+.field { margin-bottom: 8rpx; text-align: left; }
+.field-label { font-size: 26rpx; color: #6B6559; margin-bottom: 10rpx; }
+
+.input {
+  background: #F7F3EC;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+}

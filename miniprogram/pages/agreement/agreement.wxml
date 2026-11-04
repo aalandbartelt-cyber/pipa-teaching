@@ -1,0 +1,14 @@
+<view class="card">
+  <view class="agr-title">{{title}}</view>
+  <view class="muted agr-meta">更新日期：{{updatedAt}}</view>
+  <view class="agr-intro">{{intro}}</view>
+</view>
+
+<view class="card">
+  <block wx:for="{{sections}}" wx:key="heading">
+    <view class="agr-h">{{item.heading}}</view>
+    <view class="agr-p" wx:for="{{item.paragraphs}}" wx:for-item="text" wx:key="*this">{{text}}</view>
+  </block>
+</view>
+
+<view class="card muted">如对本协议或个人信息处理有疑问、投诉或删除请求，请通过上述联系方式与我们沟通；你也可以在「设置」页随时注销账号并删除数据。</view>

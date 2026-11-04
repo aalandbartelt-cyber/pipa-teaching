@@ -1,0 +1,140 @@
+.hero {
+  position: relative;
+  margin: 24rpx 24rpx 0;
+  height: 200rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  padding: 48rpx 36rpx;
+  box-sizing: border-box;
+  box-shadow: 0 2rpx 10rpx rgba(60, 40, 30, 0.05);
+}
+
+.hero-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-mask {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(247, 243, 236, 0.96) 0%, rgba(247, 243, 236, 0.75) 45%, rgba(247, 243, 236, 0) 72%);
+}
+
+.hero-name { position: relative; z-index: 1; font-size: 40rpx; font-weight: 600; }
+.hero-sub { position: relative; z-index: 1; color: #8A857C; font-size: 24rpx; margin-top: 8rpx; }
+
+.stats { display: flex; padding: 0 12rpx; }
+.stat { flex: 1; margin: 24rpx 12rpx 0; text-align: center; padding: 28rpx 0; }
+.stat-link:active { opacity: 0.7; }
+
+.star-sm { font-size: 26rpx; }
+
+/* 我的作业：swiper 卡片（与打卡页一致，可滑动选择、点开详情） */
+.home-swiper { height: 350rpx; }
+
+.home-task {
+  padding: 4rpx 0 8rpx;
+}
+
+.home-task:active { opacity: 0.85; }
+
+.home-req { margin-top: 6rpx; }
+
+.home-progress { margin-top: 14rpx; }
+
+.home-task-foot { margin-top: 14rpx; }
+
+/* 我提交的作业：滑块卡片 */
+.home-mine-swiper { height: 180rpx; margin-top: 8rpx; }
+
+.home-mine {
+  box-sizing: border-box;
+  height: 160rpx;
+  overflow: hidden;
+  background: #FBF6EE;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+}
+
+.home-mine:active { opacity: 0.85; }
+
+/* 老师最新点评：滑块卡片 */
+.home-review-swiper { height: 280rpx; margin-top: 8rpx; }
+
+.home-review {
+  box-sizing: border-box;
+  height: 260rpx;
+  overflow: hidden;
+  background: #F7F3EC;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+}
+
+.home-review:active { opacity: 0.85; }
+
+.stat-num { font-size: 44rpx; font-weight: 600; color: #8C3B2E; }
+.stat-num.warn { color: #C0392B; }
+.stat-den { font-size: 26rpx; color: #8A857C; font-weight: 400; }
+.stat-label { color: #8A857C; font-size: 24rpx; margin-top: 4rpx; }
+
+.actions { display: flex; }
+.action {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 26rpx;
+  padding: 12rpx 0;
+  position: relative;
+}
+.action:active { opacity: 0.6; }
+.action-icon {
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 28rpx;
+  font-size: 38rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12rpx;
+  box-shadow: 0 4rpx 12rpx rgba(96, 66, 44, 0.10);
+}
+
+.ic-red { background: linear-gradient(135deg, #A6493A, #8C3B2E); color: #F5EDDD; }
+.ic-gold { background: linear-gradient(135deg, #D8B476, #C9A063); color: #5C4620; }
+.ic-green { background: linear-gradient(135deg, #6E8F61, #52744A); color: #F0F4EA; }
+.ic-plum { background: linear-gradient(135deg, #857698, #6B5B73); color: #F2EEF6; }
+.corner { position: absolute; top: 0; right: 22%; }
+
+.avatar-sm { width: 64rpx; height: 64rpx; font-size: 26rpx; background: #9A7B3F; }
+.recent { padding: 16rpx 0; }
+.recent:active { opacity: 0.6; }
+.recent-info { margin-left: 20rpx; }
+
+.status { font-size: 24rpx; color: #4C8C4A; }
+.status-unread { color: #C0392B; }
+
+.voice {
+  background: #F3E8E6;
+  color: #8C3B2E;
+  border-radius: 32rpx;
+  font-size: 24rpx;
+  padding: 12rpx 24rpx;
+}
+
+.account-actions {
+  display: flex;
+  justify-content: center;
+  gap: 48rpx;
+  color: #8A857C;
+  font-size: 26rpx;
+  padding: 48rpx 0;
+}
+.account-actions view { padding: 16rpx; }
+.retry-link { color: #8C3B2E; }

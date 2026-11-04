@@ -1,0 +1,12 @@
+.rec {
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #F5F0E6;
+}
+.rec:last-of-type { border-bottom: none; }
+.rec:active { opacity: 0.7; }
+
+.rec-info { margin-right: 16rpx; }
+
+.rec-side { text-align: right; flex-shrink: 0; }
+
+.retry-link { color: #8C3B2E; }

@@ -1,0 +1,25 @@
+.agr-title { font-size: 36rpx; font-weight: 600; }
+
+.agr-meta { margin-top: 8rpx; }
+
+.agr-intro {
+  margin-top: 16rpx;
+  font-size: 27rpx;
+  color: #4A463F;
+  line-height: 1.7;
+}
+
+.agr-h {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #8C3B2E;
+  margin: 24rpx 0 10rpx;
+}
+
+.agr-p {
+  font-size: 27rpx;
+  color: #4A463F;
+  line-height: 1.75;
+  margin-bottom: 12rpx;
+  word-break: break-all;
+}

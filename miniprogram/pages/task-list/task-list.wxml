@@ -1,0 +1,32 @@
+<view class="card muted" wx:if="{{error}}">{{error}}<text class="retry-link" bindtap="load"> · 点击重试</text></view>
+<view class="card muted" wx:if="{{loading && !error}}">正在加载作业列表…</view>
+
+<block wx:if="{{!loading && !error}}">
+  <view class="empty" wx:if="{{!tasks.length}}">
+    <image class="empty-logo" src="/assets/pipa-logo.png" mode="aspectFit" />
+    <text>老师还没有布置作业</text>
+  </view>
+
+  <view class="card task-item" wx:for="{{tasks}}" wx:key="id" data-id="{{item.id}}" bindtap="openTaskDetail">
+    <view class="row between">
+      <view class="card-title task-title">{{item.title}}</view>
+      <view class="task-badge" wx:if="{{item.isCurrent}}">进行中</view>
+      <view class="task-badge" wx:elif="{{index === 0}}">最新</view>
+    </view>
+    <view class="muted task-req">{{item.requirement}}</view>
+    <view class="task-assets" wx:if="{{(item.imageUrls && item.imageUrls.length) || item.videoFileIDUrl || (item.linkedVideos && item.linkedVideos.length)}}">
+      <text class="asset-chip" wx:if="{{item.imageUrls && item.imageUrls.length}}">图片 {{item.imageUrls.length}} 张</text>
+      <text class="asset-chip" wx:if="{{item.videoFileIDUrl}}">示范视频</text>
+      <text class="asset-chip" wx:if="{{item.linkedVideos && item.linkedVideos.length}}">技法视频 {{item.linkedVideos.length}} 个</text>
+    </view>
+    <view class="divider"></view>
+    <view class="row between">
+      <view class="muted">已交 {{item.myCount}} / {{item.targetCount}} 条 · 截止 {{item.deadline}}</view>
+      <view class="task-more">查看详情 ›</view>
+    </view>
+  </view>
+
+  <view class="card muted" wx:if="{{tasks.length}}">点击作业可查看完整要求与资料，在详情里点「提交作业」进入提交页面</view>
+</block>
+
+<task-detail task="{{detailTask}}" role="{{role}}" bind:close="closeTaskDetail" bind:submit="submitFromDetail" />

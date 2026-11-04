@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "全部作业",
+  "usingComponents": {
+    "task-detail": "/components/task-detail/task-detail"
+  }
+}

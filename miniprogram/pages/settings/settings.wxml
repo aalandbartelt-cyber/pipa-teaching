@@ -1,0 +1,19 @@
+<view class="card">
+  <view class="card-title">账号设置</view>
+  <view>{{name || '当前账号'}} · {{role === 'teacher' ? '老师' : '学生'}}</view>
+  <view class="muted settings-tip">退出登录不会修改云端角色，也不会删除账号数据。</view>
+</view>
+<view class="card">
+  <view class="card-title">协议与政策</view>
+  <view class="doc-row" data-type="user" bindtap="openDoc">《用户协议》<text class="muted doc-arrow">查看 ›</text></view>
+  <view class="doc-row" data-type="privacy" bindtap="openDoc">《隐私政策》<text class="muted doc-arrow">查看 ›</text></view>
+  <view class="muted settings-tip">包含我们收集的信息、保存期限、公开范围与你的删除权利说明。</view>
+</view>
+<view class="card">
+  <view class="card-title">注销账号</view>
+  <view class="scope-text" wx:if="{{role === 'teacher'}}">删除本人老师身份，以及可确认归属本人的教学视频和语音。任务文字去除本人身份后保留，不删除学生作业。</view>
+  <view class="scope-text" wx:else>删除本人账号、作业、关联文件，以及观看和点赞痕迹。</view>
+  <view class="danger-tip">注销不可恢复，请仔细核对两次确认中的删除范围。删除失败或进行中时保留当前会话，可稍后重试。</view>
+  <view class="error-text" wx:if="{{error}}">{{error}}</view>
+  <button class="delete-btn" disabled="{{deleting}}" loading="{{deleting}}" bindtap="deleteAccount">{{deleting ? '正在处理…' : (error ? '重新尝试注销账号' : '注销账号')}}</button>
+</view>

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "上传打卡",
+  "usingComponents": {
+    "score-pop": "/components/score-pop/score-pop",
+    "task-detail": "/components/task-detail/task-detail"
+  }
+}

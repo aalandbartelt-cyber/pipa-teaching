@@ -1,0 +1,6 @@
+<view class="score-mask" wx:if="{{show}}">
+  <view class="score-pop">
+    <view class="score-points">+{{points}}</view>
+    <view class="score-label">{{label}}</view>
+  </view>
+</view>

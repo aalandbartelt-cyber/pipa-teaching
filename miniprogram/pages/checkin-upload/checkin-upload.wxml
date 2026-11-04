@@ -1,0 +1,44 @@
+<view class="card" wx:if="{{task}}">
+  <view class="card-title">{{task.title}}</view>
+  <view class="muted">截止 {{task.deadline}} · {{task.requirement}}</view>
+  <view class="task-assets" wx:if="{{(task.imageUrls && task.imageUrls.length) || task.videoFileIDUrl || (task.linkedVideos && task.linkedVideos.length)}}">
+    <text class="asset-chip" wx:if="{{task.imageUrls && task.imageUrls.length}}">图片 {{task.imageUrls.length}} 张</text>
+    <text class="asset-chip" wx:if="{{task.videoFileIDUrl}}">示范视频</text>
+    <text class="asset-chip" wx:if="{{task.linkedVideos && task.linkedVideos.length}}">技法视频 {{task.linkedVideos.length}} 个</text>
+  </view>
+  <view class="detail-btn" bindtap="openTaskDetail">查看作业详情 ›</view>
+</view>
+
+<view class="card">
+  <view class="pick-area" bindtap="chooseVideo">
+    <block wx:if="{{tempFilePath}}">
+      <video class="preview" src="{{tempFilePath}}" show-center-play-btn object-fit="contain"></video>
+    </block>
+    <block wx:else>
+      <view class="pick-icon">＋</view>
+      <view class="muted">拍摄或从相册选择练琴视频</view>
+    </block>
+  </view>
+
+  <view class="field row">
+    <view class="field-label grow">时长（秒）</view>
+    <input class="input" type="number" placeholder="选择视频后自动填入" value="{{seconds}}" bindinput="onSeconds" />
+  </view>
+
+  <view class="field">
+    <view class="field-label">备注（可选）</view>
+    <input class="input input-block" placeholder="如：轮指第一段，今天手感不错" value="{{note}}" bindinput="onNote" />
+  </view>
+</view>
+
+<view class="submit-wrap">
+  <view class="muted" wx:if="{{error}}">{{error}} · 输入和已上传文件保留，可重试</view>
+  <view class="upload-progress" wx:if="{{submitting && progress}}">上传进度 {{progress}}%</view>
+  <view class="btn-primary" bindtap="submit" hover-class="btn-primary">{{choosing ? '正在准备视频…' : (submitting ? (progress ? '提交中 ' + progress + '%' : '提交中…') : (error ? '重试提交打卡' : '提交打卡'))}}</view>
+  <view class="muted upload-tip">视频会自动压缩；超过 1 分钟的视频请先用手机相机拍好，再从相册选择</view>
+</view>
+
+<score-pop id="scorePop" />
+
+<!-- 作业详情弹窗：提交前可回看完整要求与图片/视频资料（此页不再重复「提交作业」） -->
+<task-detail task="{{detailTask}}" show-submit="{{false}}" bind:close="closeTaskDetail" />

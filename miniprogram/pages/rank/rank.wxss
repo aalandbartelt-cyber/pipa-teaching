@@ -1,0 +1,160 @@
+.rank-hero {
+  background: linear-gradient(160deg, #9A4536 0%, #8C3B2E 55%, #77311F 100%);
+  padding: 40rpx 24rpx 150rpx;
+  border-radius: 0 0 36rpx 36rpx;
+}
+
+.rank-hero-title {
+  text-align: center;
+  color: #F5EDDD;
+  font-size: 38rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+}
+
+.rank-hero-sub {
+  text-align: center;
+  color: rgba(245, 237, 221, 0.65);
+  font-size: 22rpx;
+  margin: 10rpx 0 28rpx;
+}
+
+.tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 40rpx;
+  padding: 8rpx;
+  margin: 0 24rpx;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 0;
+  border-radius: 32rpx;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 26rpx;
+}
+
+.tab-on { background: #F5EDDD; color: #8C3B2E; font-weight: 600; }
+
+/* 领奖台 */
+.podium-wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin: -120rpx 24rpx 0;
+  position: relative;
+}
+
+.pod {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.pod-crown {
+  width: 72rpx;
+  height: 54rpx;
+  margin-bottom: -14rpx;
+  z-index: 2;
+}
+
+.pod-avatar {
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 38rpx;
+  position: relative;
+  border: 6rpx solid #fff;
+  box-shadow: 0 6rpx 16rpx rgba(60, 40, 30, 0.18);
+  z-index: 1;
+}
+
+.pod-avatar-1 { width: 128rpx; height: 128rpx; font-size: 46rpx; background: #C9A063; }
+.pod-avatar-2 { background: #A89F92; }
+.pod-avatar-3 { background: #B0835E; }
+
+.pod-badge {
+  position: absolute;
+  right: -8rpx;
+  bottom: -8rpx;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4rpx solid #fff;
+}
+
+.badge-1 { background: #E2A93B; }
+.badge-2 { background: #9E9484; }
+.badge-3 { background: #A67C52; }
+
+.pod-name { font-size: 26rpx; font-weight: 500; margin-top: 14rpx; }
+
+.pod-score { color: #8C3B2E; font-size: 30rpx; font-weight: 700; margin: 4rpx 0 14rpx; }
+.pod-unit { font-size: 20rpx; color: #8A857C; font-weight: 400; margin-left: 4rpx; }
+
+.pod-step {
+  width: 100%;
+  border-radius: 16rpx 16rpx 0 0;
+  margin: 0 8rpx;
+}
+
+.step-1 { height: 170rpx; background: linear-gradient(180deg, #E5C079, #C9A063); }
+.step-2 { height: 120rpx; background: linear-gradient(180deg, #D9D2C5, #B4AB9C); }
+.step-3 { height: 90rpx; background: linear-gradient(180deg, #D3A583, #B0835E); }
+
+.pod-me .pod-name { color: #8C3B2E; }
+
+/* 全部排名 */
+.rank-list { padding-top: 8rpx; }
+
+.rank-list-head { padding: 4rpx 0 8rpx; }
+
+.rank-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 8rpx;
+  border-bottom: 2rpx solid #F5F0E6;
+}
+.rank-row:last-of-type { border-bottom: none; }
+
+.rank-me { background: #FBF6EE; border-radius: 12rpx; }
+
+.rank-no {
+  width: 56rpx;
+  text-align: center;
+  color: #8A857C;
+  font-size: 28rpx;
+  margin-right: 16rpx;
+}
+
+/* 前三名在列表里用同色系标号，与领奖台呼应 */
+.rank-no-top { color: #8C3B2E; font-weight: 600; }
+
+.avatar-sm { width: 64rpx; height: 64rpx; font-size: 26rpx; background: #9A7B3F; }
+
+.rank-name { margin-left: 20rpx; }
+
+.me-tag {
+  background: #8C3B2E;
+  color: #fff;
+  font-size: 20rpx;
+  border-radius: 8rpx;
+  padding: 2rpx 12rpx;
+  margin-left: 12rpx;
+}
+
+.rank-value { font-size: 32rpx; font-weight: 600; color: #8C3B2E; }
+.rank-unit { font-size: 22rpx; color: #8A857C; font-weight: 400; margin-left: 6rpx; }

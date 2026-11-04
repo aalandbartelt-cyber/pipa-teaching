@@ -1,0 +1,225 @@
+<view class="card muted" wx:if="{{error}}">{{error}}<text class="upload-link" bindtap="onShow"> · 点击重试</text></view>
+<!-- 老师端 -->
+<block wx:if="{{role === 'teacher'}}">
+  <swiper class="task-swiper" wx:if="{{tasks.length}}" current="{{taskIndex}}" bindchange="onTaskChange"
+    indicator-dots="{{tasks.length > 1}}" indicator-color="rgba(140, 59, 46, 0.2)" indicator-active-color="#8C3B2E">
+    <swiper-item wx:for="{{tasks}}" wx:key="id">
+      <view class="card task-card" data-id="{{item.id}}" bindtap="openTaskDetail">
+        <view class="row between">
+          <view class="card-title task-title">{{item.title}}</view>
+          <view class="task-badge" wx:if="{{index === 0}}">最新</view>
+        </view>
+        <view class="muted task-req">{{item.requirement}}</view>
+        <view class="task-assets" wx:if="{{(item.imageUrls && item.imageUrls.length) || item.videoFileIDUrl || (item.linkedVideos && item.linkedVideos.length)}}">
+          <text class="asset-chip" wx:if="{{item.imageUrls && item.imageUrls.length}}">图片 {{item.imageUrls.length}} 张</text>
+          <text class="asset-chip" wx:if="{{item.videoFileIDUrl}}">示范视频</text>
+          <text class="asset-chip" wx:if="{{item.linkedVideos && item.linkedVideos.length}}">技法视频 {{item.linkedVideos.length}} 个</text>
+        </view>
+        <view class="row between task-foot">
+          <view class="muted">截止 {{item.deadline}}</view>
+          <view class="task-more">查看详情 ›</view>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+  <view class="swiper-tip muted" wx:if="{{tasks.length > 1}}">‹ 左右滑动切换任务（{{taskIndex + 1}} / {{tasks.length}}）›</view>
+  <view class="empty" wx:if="{{!tasks.length}}">还没有任务，点击下方按钮布置第一个</view>
+
+  <view class="task-actions">
+    <view class="btn-primary" bindtap="goCreateTask">＋ 布置新任务</view>
+    <button class="export-btn" wx:if="{{task}}" disabled="{{exporting || exportFile}}" loading="{{exporting}}" bindtap="exportCsv">{{exporting ? '正在导出…' : (exportFile ? 'CSV 已就绪，请点击下方保存' : (exportError ? '重试导出当前任务 CSV' : '导出当前任务 CSV'))}}</button>
+    <button class="export-btn export-save-btn" wx:if="{{exportFile}}" bindtap="shareExport">保存 / 分享 CSV 文件</button>
+    <view class="export-hint" wx:if="{{exportFile}}">微信要求由点击直接唤起保存面板，请点击上方按钮；保存完成后文件会自动清理</view>
+    <view class="export-error" wx:if="{{exportError}}">{{exportError}}</view>
+  </view>
+
+  <view class="card" wx:if="{{task}}">
+    <view class="card-title">提交情况</view>
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{totalStudents ? submittedCount / totalStudents * 100 : 0}}%"></view>
+    </view>
+    <view class="muted" style="margin-top:8rpx" wx:if="{{totalStudents === 0}}">还没有学生登记，暂不统计提交情况</view>
+    <view class="muted" style="margin-top:8rpx" wx:else>当前任务已交 {{submittedCount}} / {{totalStudents}} 人 · 截止 {{task.deadline}} · 只做记录不惩罚</view>
+    <view class="muted task-late-count">当前任务迟交 {{lateCount}} 人，下方可筛选迟交记录</view>
+  </view>
+
+  <view class="card">
+    <view class="row between">
+      <view class="card-title" style="margin-bottom:0">提交记录</view>
+      <view class="ftabs">
+        <view class="ftab {{filter === 'all' ? 'ftab-on' : ''}}" data-f="all" bindtap="setFilter">全部</view>
+        <view class="ftab {{filter === 'unread' ? 'ftab-on' : ''}}" data-f="unread" bindtap="setFilter">未看{{unreadCount ? ' ' + unreadCount : ''}}</view>
+        <view class="ftab {{filter === 'read' ? 'ftab-on' : ''}}" data-f="read" bindtap="setFilter">已看</view>
+        <view class="ftab {{filter === 'late' ? 'ftab-on' : ''}}" data-f="late" bindtap="setFilter">迟交</view>
+      </view>
+    </view>
+    <view class="divider"></view>
+    <view class="empty" wx:if="{{!viewSubs.length}}">
+      <image class="empty-logo" src="/assets/pipa-logo.png" mode="aspectFit" />
+      <text>{{filter === 'unread' ? '没有待点评的作业，都批完啦' : '暂无记录'}}</text>
+    </view>
+    <view class="sub row" wx:for="{{viewSubs}}" wx:key="id" data-id="{{item.id}}" bindtap="goReview">
+    <view class="avatar avatar-sm">{{item.studentName[0]}}</view>
+    <view class="grow sub-info">
+      <view>{{item.studentName}} <text class="muted">{{item.note}}</text><text class="late-tag" wx:if="{{item.late}}">迟交</text></view>
+      <view class="muted">{{item.date}} · {{item.duration}}</view>
+    </view>
+    <view class="btn-mini" wx:if="{{item.status === 'unread'}}" data-id="{{item.id}}" catchtap="goReview">去点评</view>
+      <view class="sub-side" wx:else>
+        <view class="stars">
+          <text class="star star-sm {{item.rating >= n ? 'on' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:for-item="n" wx:key="*this">★</text>
+        </view>
+        <view class="row sub-badges">
+          <text class="heart {{item.likedByTeacher ? 'on' : ''}}" wx:if="{{item.likedByTeacher}}">♥</text>
+          <text class="status">已点评</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">当前任务未交（{{missingNames.length}}人）</view>
+    <view class="empty" wx:if="{{totalStudents === 0}}">还没有学生，学生登记后会显示未交名单</view>
+    <view class="empty" wx:elif="{{!missingNames.length}}">全部学生都已提交</view>
+    <text class="name-chip" wx:for="{{missingNames}}" wx:key="*this">{{item}}</text>
+  </view>
+</block>
+
+<!-- 学生端 -->
+<block wx:if="{{role === 'student'}}">
+  <swiper class="task-swiper task-swiper-student" wx:if="{{tasks.length}}" current="{{taskIndex}}" bindchange="onTaskChange"
+    indicator-dots="{{tasks.length > 1}}" indicator-color="rgba(140, 59, 46, 0.2)" indicator-active-color="#8C3B2E">
+    <swiper-item wx:for="{{tasks}}" wx:key="id">
+      <view class="card task-card task-card-student" data-id="{{item.id}}" bindtap="openTaskDetail">
+        <view class="row between">
+          <view class="card-title task-title">{{item.title}}</view>
+          <view class="task-badge" wx:if="{{index === 0}}">最新</view>
+        </view>
+        <view class="muted task-req">{{item.requirement}}</view>
+        <view class="task-assets" wx:if="{{(item.imageUrls && item.imageUrls.length) || item.videoFileIDUrl || (item.linkedVideos && item.linkedVideos.length)}}">
+          <text class="asset-chip" wx:if="{{item.imageUrls && item.imageUrls.length}}">图片 {{item.imageUrls.length}} 张</text>
+          <text class="asset-chip" wx:if="{{item.videoFileIDUrl}}">示范视频</text>
+          <text class="asset-chip" wx:if="{{item.linkedVideos && item.linkedVideos.length}}">技法视频 {{item.linkedVideos.length}} 个</text>
+        </view>
+        <view class="row between task-foot">
+          <view class="muted">截止 {{item.deadline}}</view>
+          <view class="task-more">查看详情 ›</view>
+        </view>
+        <view class="btn-primary task-submit-btn" data-task-id="{{item.id}}" catchtap="goUpload">提交作业</view>
+      </view>
+    </swiper-item>
+  </swiper>
+  <view class="swiper-tip muted" wx:if="{{tasks.length > 1}}">‹ 左右滑动切换任务（{{taskIndex + 1}} / {{tasks.length}}）›</view>
+  <view class="card all-tasks row between" wx:if="{{tasks.length}}" bindtap="goTaskList">
+    <view class="grow">查看全部作业（共 {{tasks.length}} 个）</view>
+    <view class="task-more">去列表 ›</view>
+  </view>
+  <view class="empty" wx:if="{{!tasks.length}}">老师还没有布置任务</view>
+  <view class="card muted">本周打卡 {{myWeekCount}} 天 · 每日首次打卡 10 分，同天再交不重复计分；任务按条数另计</view>
+
+  <view class="card" wx:if="{{task}}">
+    <view class="row between">
+      <view class="card-title" style="margin-bottom:0">我的完成进度</view>
+      <view class="muted prog-task">{{task.title}}</view>
+    </view>
+    <view class="progress-track" style="margin-top:16rpx">
+      <view class="progress-fill" style="width: {{task.targetCount ? (taskCount / task.targetCount * 100 > 100 ? 100 : taskCount / task.targetCount * 100) : 0}}%"></view>
+    </view>
+    <view class="muted" style="margin-top:8rpx">已交 {{taskCount}} / {{task.targetCount}} 条 · 截止 {{task.deadline}} · 只做记录不惩罚</view>
+  </view>
+
+  <view class="card">
+    <view class="row between">
+      <view class="card-title" style="margin-bottom:0">打卡日历</view>
+      <view class="cal-nav row">
+        <view class="cal-arrow" bindtap="prevMonth">‹</view>
+        <view class="muted">{{monthLabel}}</view>
+        <view class="cal-arrow" bindtap="nextMonth">›</view>
+      </view>
+    </view>
+    <view class="divider"></view>
+    <view class="cal-week">
+      <text wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="cal-grid">
+      <view class="cal-cell {{item.done ? 'cal-done' : ''}} {{item.due ? (item.done ? 'cal-both' : 'cal-due') : ''}} {{item.isToday ? 'cal-today' : ''}} {{item.key === selectedDate ? 'cal-sel' : ''}}"
+        wx:for="{{calendar}}" wx:key="index" data-key="{{item.key}}" bindtap="selectDay">{{item.day}}</view>
+    </view>
+    <view class="muted cal-legend">绿底 = 当天有提交 · 蓝底 = 当天有任务截止 · 点日期查看详情</view>
+    <view class="divider"></view>
+    <view class="dd-title">{{selectedDate}}<text class="muted" wx:if="{{dayDetail.length}}"> · 提交 {{dayDetail.length}} 条</text><text class="muted" wx:if="{{dayTasks.length}}"> · 截止作业 {{dayTasks.length}} 个</text></view>
+    <view class="empty" wx:if="{{!dayDetail.length && !dayTasks.length}}">这一天没有提交打卡，也没有作业截止</view>
+    <view class="dd-due row" wx:for="{{dayTasks}}" wx:key="id" data-id="{{item.id}}" bindtap="openTaskDetail">
+      <text class="dd-due-tag">截止</text>
+      <text class="grow dd-due-title">{{item.title}}</text>
+      <text class="task-more">查看 ›</text>
+    </view>
+    <view class="dd-item" wx:for="{{dayDetail}}" wx:key="id" data-id="{{item.id}}" bindtap="goSubmission">
+      <view class="row between">
+        <view>{{item.note || '练习视频'}} <text class="muted">{{item.duration}}</text></view>
+        <view class="status status-unread" wx:if="{{item.status === 'unread'}}">待批改</view>
+        <view class="stars" wx:else>
+          <text class="star star-sm {{item.rating >= n ? 'on' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:for-item="n" wx:key="*this">★</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row between">
+      <view class="card-title" style="margin-bottom:0">我提交的作业</view>
+      <view class="muted" data-url="/pages/my-submissions/my-submissions" bindtap="go">全部 ›</view>
+    </view>
+    <view class="divider"></view>
+    <view class="empty" wx:if="{{!myRecords.length}}">
+      <image class="empty-logo" src="/assets/pipa-logo.png" mode="aspectFit" />
+      <text>还没有提交过，点上方「上传打卡」开始吧</text>
+    </view>
+    <swiper class="mine-swiper" wx:if="{{mineList.length}}" current="{{mineIndex}}" bindchange="onMineChange"
+      indicator-dots="{{mineList.length > 1}}" indicator-color="rgba(140, 59, 46, 0.2)" indicator-active-color="#8C3B2E">
+      <swiper-item wx:for="{{mineList}}" wx:key="id">
+        <view class="mine-card" data-id="{{item.id}}" bindtap="goSubmission">
+          <view class="row between">
+            <view>{{item.date}} <text class="muted">{{item.note || '练习视频'}}</text></view>
+            <view class="muted">{{item.duration}}</view>
+          </view>
+          <view class="row sub-review">
+            <view class="status status-unread grow" wx:if="{{item.status !== 'read'}}">老师还没点评</view>
+            <block wx:else>
+              <view class="stars grow">
+                <text class="star star-sm {{item.rating >= n ? 'on' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:for-item="n" wx:key="*this">★</text>
+                <text class="heart {{item.likedByTeacher ? 'on' : ''}}" wx:if="{{item.likedByTeacher}}"> ♥</text>
+              </view>
+              <view class="task-more">查看点评 ›</view>
+            </block>
+          </view>
+          <view class="voice-play" wx:if="{{item.voiceDuration}}" data-id="{{item.id}}" data-url="{{item.voiceFileIDUrl}}" catchtap="playVoice">{{playingId === item.id ? '❚❚ 正在播放' : '▶ 语音评语 ' + item.voiceDuration + '″'}} · {{item.visibility === 'public' ? '公开' : '仅自己可见'}}</view>
+          <view class="muted sub-review" wx:if="{{!item.fileID}}">视频已按保留规则清理，点评仍可查看</view>
+        </view>
+      </swiper-item>
+    </swiper>
+    <view class="swiper-tip muted" wx:if="{{mineList.length > 1}}">‹ 左右滑动查看（{{mineIndex + 1}} / {{mineList.length}}）· 共 {{myRecords.length}} 条 ›</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">公开评语墙</view>
+    <view class="empty" wx:if="{{!publicReviews.length}}">
+      <image class="empty-logo" src="/assets/pipa-logo.png" mode="aspectFit" />
+      <text>还没有公开的评语</text>
+    </view>
+    <view class="wall-item" wx:for="{{publicReviews}}" wx:key="id">
+      <view class="row between">
+        <view>{{item.studentName}}</view>
+        <view class="stars">
+          <text class="star star-sm {{item.rating >= n ? 'on' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:for-item="n" wx:key="*this">★</text>
+        </view>
+      </view>
+      <view class="review-text" wx:if="{{item.textComment}}">{{item.textComment}}</view>
+      <view class="voice-play" wx:if="{{item.voiceDuration}}" data-id="{{item.id}}" data-url="{{item.voiceFileIDUrl}}" bindtap="playVoice">{{item.date}} · {{playingId === item.id ? '❚❚ 正在播放' : '▶ 语音评语 ' + item.voiceDuration + '″'}}<text class="heart on" wx:if="{{item.likedByTeacher}}"> ♥</text></view>
+    </view>
+  </view>
+</block>
+
+<!-- 任务详情弹窗：完整要求与附件，学生可在弹窗内直接进入提交页面 -->
+<task-detail task="{{detailTask}}" role="{{role}}" bind:close="closeTaskDetail" bind:submit="submitFromDetail" />
+

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "提交详情",
+  "usingComponents": {
+    "task-detail": "/components/task-detail/task-detail"
+  }
+}

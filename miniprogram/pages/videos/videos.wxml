@@ -1,0 +1,38 @@
+<scroll-view scroll-x class="chips" enhanced show-scrollbar="{{false}}">
+  <view class="chip {{activeChip === item ? 'chip-on' : ''}}" wx:for="{{chips}}" wx:key="*this" data-chip="{{item}}" bindtap="pickChip">{{item}}</view>
+</scroll-view>
+
+<view class="card upload-entry row between" wx:if="{{role === 'teacher'}}" bindtap="goUpload">
+  <view>拍好了新的技法分解？</view>
+  <view class="upload-btn">上传视频</view>
+</view>
+
+<view class="empty" wx:if="{{!videos.length}}">
+  <image class="empty-logo" src="/assets/pipa-logo.png" mode="aspectFit" />
+  <text>这个分类下暂时没有视频</text>
+</view>
+
+<block wx:for="{{groups}}" wx:for-item="group" wx:key="date">
+  <view class="date-heading">{{group.date}}</view>
+  <view class="card video-item row" wx:for="{{group.videos}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+    <view class="cover {{item.coverClass}}">
+      <text class="cover-char">{{item.technique[0]}}</text>
+      <view class="cover-play">▶</view>
+      <view class="cover-dur">{{item.duration}}</view>
+    </view>
+    <view class="grow video-info">
+      <view class="video-title">
+        <text class="dot" wx:if="{{role === 'student' && !item.watched}}"></text>{{item.title}}
+      </view>
+      <view>
+        <text class="tag">{{item.technique}}</text>
+        <text class="tag tag-gold" wx:if="{{item.track}}">《{{item.track}}》</text>
+      </view>
+      <view class="muted">{{item.teacherName}}</view>
+    </view>
+    <view class="video-side" wx:if="{{role === 'teacher'}}">
+      <view class="muted">观看 {{item.watchText}}</view>
+      <view class="muted" wx:if="{{item.likeCount}}">点赞 {{item.likeCount}}</view>
+    </view>
+  </view>
+</block>

@@ -1,0 +1,18 @@
+.settings-tip { margin-top: 16rpx; line-height: 1.7; }
+.scope-text { color: #6B6559; line-height: 1.8; }
+.danger-tip { color: #8C3B2E; margin-top: 24rpx; line-height: 1.8; font-size: 26rpx; }
+.error-text { color: #C0392B; margin-top: 20rpx; white-space: pre-wrap; word-break: break-all; }
+.delete-btn { margin-top: 32rpx; background: #F3E8E6; color: #8C3B2E; font-size: 28rpx; border-radius: 16rpx; }
+.delete-btn::after { border-color: #E0D8CA; }
+
+.doc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #F5F0E6;
+  color: #4A463F;
+}
+.doc-row:last-of-type { border-bottom: none; }
+.doc-row:active { opacity: 0.7; }
+.doc-arrow { flex-shrink: 0; }

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "琵琶教学",
+  "usingComponents": {
+    "task-detail": "/components/task-detail/task-detail"
+  }
+}

@@ -1,0 +1,251 @@
+.task-swiper { height: 330rpx; }
+
+/* 学生卡片：附件摘要 + 固定提交按钮，按钮不再被附件内容顶出裁剪区 */
+.task-swiper-student { height: 450rpx; }
+
+.task-card {
+  margin: 24rpx 24rpx 0;
+  height: 290rpx;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.task-card-student {
+  position: relative;
+  height: 400rpx;
+  padding-bottom: 116rpx;
+}
+
+.task-foot { margin-top: 10rpx; }
+
+.task-submit-btn {
+  position: absolute;
+  left: 28rpx;
+  right: 28rpx;
+  bottom: 24rpx;
+  line-height: 68rpx;
+  height: 68rpx;
+  font-size: 27rpx;
+}
+
+.all-tasks { margin-top: 24rpx; font-size: 28rpx; }
+.all-tasks:active { opacity: 0.8; }
+
+/* 「我的完成进度」右侧显示任务名称，过长省略，避免挤掉标题 */
+.prog-task {
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 62%;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-actions { padding: 24rpx 24rpx 0; }
+
+.avatar-sm { width: 64rpx; height: 64rpx; font-size: 26rpx; background: #9A7B3F; }
+
+.sub { padding: 20rpx 0; border-bottom: 2rpx solid #F5F0E6; }
+.sub:last-child { border-bottom: none; }
+.sub-info { margin-left: 20rpx; }
+.sub-side { text-align: right; }
+.sub-badges { justify-content: flex-end; margin-top: 8rpx; }
+
+.star-sm { font-size: 26rpx; }
+.status { font-size: 24rpx; color: #4C8C4A; margin-left: 12rpx; }
+.status-unread { color: #C0392B; }
+
+.name-chip {
+  display: inline-block;
+  padding: 8rpx 24rpx;
+  margin: 0 12rpx 12rpx 0;
+  border-radius: 28rpx;
+  background: #F0EAE0;
+  color: #8A857C;
+  font-size: 24rpx;
+}
+
+.upload-link { color: #8C3B2E; font-size: 28rpx; }
+
+.cal-week {
+  display: flex;
+  color: #B0A896;
+  font-size: 22rpx;
+  margin-bottom: 8rpx;
+}
+.cal-week text { width: 14.28%; text-align: center; }
+
+.cal-grid { display: flex; flex-wrap: wrap; }
+
+.cal-cell {
+  width: 14.28%;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: #6B6559;
+}
+
+.cal-done {
+  color: #4C8C4A;
+  font-weight: 600;
+  background: #E7EFE4;
+  border-radius: 12rpx;
+}
+
+.cal-today {
+  background: #F3E8E6;
+  border-radius: 12rpx;
+}
+
+/* 蓝底 = 当天有任务截止；既提交又有截止的当天用绿底+蓝框区分 */
+.cal-due {
+  color: #2F5C8C;
+  font-weight: 600;
+  background: #E3EEF9;
+  border-radius: 12rpx;
+}
+
+.cal-both {
+  border: 2rpx solid #85B7EB;
+  border-radius: 12rpx;
+  box-sizing: border-box;
+}
+
+.cal-sel {
+  border: 2rpx solid #8C3B2E;
+  border-radius: 12rpx;
+  box-sizing: border-box;
+}
+
+/* 当天截止的任务 */
+.dd-due {
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 2rpx solid #F5F0E6;
+}
+.dd-due:last-of-type { border-bottom: none; }
+.dd-due:active { opacity: 0.7; }
+
+.dd-due-tag {
+  background: #E3EEF9;
+  color: #2F5C8C;
+  font-size: 20rpx;
+  border-radius: 8rpx;
+  padding: 4rpx 12rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.dd-due-title {
+  font-size: 28rpx;
+  color: #2C2A26;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 我提交的作业：滑块卡片 */
+.mine-swiper { height: 240rpx; margin-top: 8rpx; }
+
+.mine-card {
+  box-sizing: border-box;
+  height: 220rpx;
+  overflow: hidden;
+  background: #FBF6EE;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+}
+
+.mine-card:active { opacity: 0.85; }
+
+.cal-nav { align-items: center; }
+
+.cal-arrow {
+  width: 56rpx;
+  height: 48rpx;
+  line-height: 44rpx;
+  text-align: center;
+  color: #8C3B2E;
+  font-size: 36rpx;
+}
+.cal-arrow:active { opacity: 0.5; }
+
+.ftabs {
+  display: flex;
+  background: #F0EAE0;
+  border-radius: 28rpx;
+  padding: 4rpx;
+}
+
+.ftab {
+  padding: 8rpx 20rpx;
+  font-size: 24rpx;
+  color: #8A857C;
+  border-radius: 24rpx;
+}
+
+.ftab-on { background: #FFFFFF; color: #8C3B2E; font-weight: 600; }
+
+.btn-mini {
+  background: linear-gradient(135deg, #9A4536, #8C3B2E);
+  color: #FFFFFF;
+  font-size: 24rpx;
+  border-radius: 28rpx;
+  padding: 12rpx 28rpx;
+  flex-shrink: 0;
+}
+.btn-mini:active { opacity: 0.85; }
+
+.late-tag {
+  display: inline-block;
+  background: #FCE4E4;
+  color: #C0392B;
+  font-size: 20rpx;
+  border-radius: 6rpx;
+  padding: 2rpx 10rpx;
+  margin-left: 12rpx;
+  vertical-align: middle;
+}
+
+.dd-title { font-size: 26rpx; font-weight: 500; margin-bottom: 8rpx; }
+
+.dd-item { padding: 12rpx 0; border-bottom: 2rpx solid #F5F0E6; }
+.dd-item:last-child { border-bottom: none; }
+
+.voice-play {
+  color: #8C3B2E;
+  font-size: 24rpx;
+  background: #F9F1EE;
+  border-radius: 24rpx;
+  padding: 8rpx 20rpx;
+}
+.voice-play:active { opacity: 0.7; }
+
+.cal-legend { margin-top: 12rpx; text-align: right; }
+
+.sub-review { margin-top: 8rpx; }
+
+.review-text {
+  margin-top: 12rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 12rpx;
+  background: #F7F3EC;
+  color: #6B6559;
+  font-size: 26rpx;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.wall-item { padding: 16rpx 0; border-bottom: 2rpx solid #F5F0E6; }
+.wall-item:last-child { border-bottom: none; }
+.export-btn { margin-top: 16rpx; background: #F3E8E6; color: #8C3B2E; font-size: 26rpx; border-radius: 16rpx; }
+.export-save-btn { background: #8C3B2E; color: #FFFFFF; font-weight: 500; }
+.export-hint { margin-top: 10rpx; color: #8A857C; font-size: 22rpx; line-height: 1.5; }
+.export-error { margin-top: 12rpx; color: #C0392B; font-size: 24rpx; word-break: break-all; }
+.task-late-count { margin-top: 12rpx; }
+.ftabs { flex-wrap: wrap; }
+.ftab { padding: 8rpx 14rpx; }

@@ -1,0 +1,41 @@
+{
+  "entryPagePath": "pages/login/login",
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/videos/videos",
+    "pages/checkin/checkin",
+    "pages/rank/rank",
+    "pages/video-detail/video-detail",
+    "pages/video-upload/video-upload",
+    "pages/checkin-upload/checkin-upload",
+    "pages/review/review",
+    "pages/task-create/task-create",
+    "pages/task-list/task-list",
+    "pages/my-submissions/my-submissions",
+    "pages/submission-detail/submission-detail",
+    "pages/agreement/agreement",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#8C3B2E",
+    "navigationBarTitleText": "琵琶教学",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F7F3EC"
+  },
+  "tabBar": {
+    "color": "#8A857C",
+    "selectedColor": "#8C3B2E",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "首页" },
+      { "pagePath": "pages/videos/videos", "text": "视频" },
+      { "pagePath": "pages/checkin/checkin", "text": "打卡" },
+      { "pagePath": "pages/rank/rank", "text": "排行" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

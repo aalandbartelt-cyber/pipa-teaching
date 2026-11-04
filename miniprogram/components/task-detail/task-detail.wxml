@@ -1,0 +1,26 @@
+<view class="td-mask" wx:if="{{task}}" bindtap="close">
+  <view class="td-modal" catchtap="noop">
+    <view class="td-header">
+      <view class="td-title">{{task.title}}</view>
+      <view class="td-close" catchtap="close">✕</view>
+    </view>
+    <scroll-view class="td-body" scroll-y="true">
+      <view class="td-label">任务要求</view>
+      <view class="td-req">{{task.requirement}}</view>
+      <view class="td-meta" wx:if="{{task.deadline}}">截止日期：{{task.deadline}}</view>
+      <view class="td-media" wx:if="{{(task.imageUrls && task.imageUrls.length) || task.videoFileIDUrl || (task.linkedVideos && task.linkedVideos.length)}}">
+        <view class="td-label">附件</view>
+        <view class="td-images" wx:if="{{task.imageUrls && task.imageUrls.length}}">
+          <image class="td-image" wx:for="{{task.imageUrls}}" wx:for-item="mediaUrl" wx:key="*this" src="{{mediaUrl}}" mode="aspectFill" data-path="{{mediaUrl}}" data-paths="{{task.imageUrls}}" catchtap="previewImage" />
+        </view>
+        <video class="td-video" wx:if="{{task.videoFileIDUrl}}" src="{{task.videoFileIDUrl}}" object-fit="contain"></video>
+        <view class="td-links" wx:if="{{task.linkedVideos && task.linkedVideos.length}}">
+          <view class="td-link" wx:for="{{task.linkedVideos}}" wx:for-item="linked" wx:key="id" data-id="{{linked.id}}" catchtap="openVideo">▶ {{linked.title}}<text class="td-note" wx:if="{{linked.technique}}"> · {{linked.technique}}</text></view>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="td-footer" wx:if="{{showSubmit && role === 'student'}}">
+      <view class="td-submit" catchtap="submit">提交作业</view>
+    </view>
+  </view>
+</view>

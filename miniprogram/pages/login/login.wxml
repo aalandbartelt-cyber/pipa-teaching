@@ -1,0 +1,74 @@
+<view class="login-page">
+  <view class="login-spacer"></view>
+
+  <view class="login-hero">
+    <image class="hero-pipa" src="/assets/pipa-hero.png" mode="aspectFit" />
+    <view class="hero-inner">
+      <image class="hero-logo" src="/assets/pipa-logo.png" mode="aspectFit" />
+      <view class="brand-name">琵琶教学</view>
+      <view class="brand-orn">
+        <text class="orn-line"></text>
+        <text class="orn-dot"></text>
+        <text class="orn-line"></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 一键登录 -->
+  <view class="card login-card" wx:if="{{!needProfile}}">
+    <view class="welcome">欢迎使用</view>
+    <view class="welcome-sub">登录后开始今天的教与练</view>
+    <view class="btn-primary login-btn {{loading ? 'btn-loading' : ''}}" bindtap="onLogin">
+      {{loading ? '登录中…' : '微信一键登录'}}
+    </view>
+    <view class="privacy-tip">登录即表示同意<text class="agr-link" data-type="user" bindtap="openDoc">《用户协议》</text>与<text class="agr-link" data-type="privacy" bindtap="openDoc">《隐私政策》</text></view>
+  </view>
+
+  <!-- 首次使用：登记身份 -->
+  <view class="card login-card" wx:else>
+    <view class="welcome">第一次使用，请登记身份</view>
+    <view class="welcome-sub">身份决定你看到的是老师端还是学生端</view>
+
+    <view class="role-pick">
+      <view class="role-card {{role === 'student' ? 'role-on-student' : ''}}" data-r="student" bindtap="pickRole">
+        <view class="role-icon ri-student">学</view>
+        <view class="role-name">我是学生</view>
+      </view>
+      <view class="role-card {{role === 'teacher' ? 'role-on-teacher' : ''}}" data-r="teacher" bindtap="pickRole">
+        <view class="role-icon ri-teacher">师</view>
+        <view class="role-name">我是老师</view>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="field-label">姓名</view>
+      <input class="input" type="text" placeholder="请输入真实姓名" value="{{name}}" bindinput="onName" />
+    </view>
+
+    <view class="field">
+      <view class="field-label">{{role === 'teacher' ? '老师邀请码' : '班级码'}}</view>
+      <input class="input" type="text" placeholder="{{role === 'teacher' ? '请输入老师邀请码' : '请输入班级码'}}" value="{{code}}" bindinput="onCode" />
+    </view>
+
+    <view class="agree-row" bindtap="toggleAgree">
+      <view class="agree-box {{agreed ? 'agree-on' : ''}}">{{agreed ? '✓' : ''}}</view>
+      <view class="agree-text">
+        <block wx:if="{{role === 'student'}}">我已知晓并同意<text class="agr-link" data-type="user" catchtap="openDoc">《用户协议》</text>与<text class="agr-link" data-type="privacy" catchtap="openDoc">《隐私政策》</text>；未满 18 周岁已获得监护人同意（家长代拍视为监护人同意）</block>
+        <block wx:else>我已阅读并同意<text class="agr-link" data-type="user" catchtap="openDoc">《用户协议》</text>与<text class="agr-link" data-type="privacy" catchtap="openDoc">《隐私政策》</text></block>
+      </view>
+    </view>
+
+    <view class="btn-primary login-btn {{loading ? 'btn-loading' : ''}}" bindtap="finish">
+      {{loading ? '提交中…' : '完成，进入小程序'}}
+    </view>
+  </view>
+
+  <view class="login-deco">
+    <image class="deco-pipa" src="/assets/pipa-hero.png" mode="aspectFit" />
+    <view class="deco-orn">
+      <text class="orn-line"></text>
+      <text class="orn-dot"></text>
+      <text class="orn-line"></text>
+    </view>
+  </view>
+</view>

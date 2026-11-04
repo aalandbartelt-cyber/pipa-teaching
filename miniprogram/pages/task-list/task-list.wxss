@@ -1,0 +1,6 @@
+.task-item { padding-bottom: 20rpx; }
+.task-item:active { opacity: 0.85; }
+
+.task-req { margin-top: 4rpx; }
+
+.retry-link { color: #8C3B2E; }

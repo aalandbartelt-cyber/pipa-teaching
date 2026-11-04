@@ -1,0 +1,60 @@
+<view wx:if="{{video}}">
+  <view class="video-wrapper">
+    <video wx:if="{{video.fileID}}" id="player" class="player" src="{{video.fileID}}" bindtimeupdate="onTimeUpdate" bindended="onEnded" show-center-play-btn object-fit="contain"></video>
+    <view wx:else class="player fake-player {{coverClass}}">
+      <view class="fake-tip">视频加载中或已失效</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="detail-title">{{video.title}}</view>
+    <view>
+      <text class="tag">{{video.technique}}</text>
+      <text class="tag tag-gold" wx:if="{{video.track}}">《{{video.track}}》</text>
+    </view>
+    <view class="muted" style="margin-top:12rpx">{{video.teacherName}} · {{video.date}} · 时长 {{video.duration}}</view>
+  </view>
+
+  <!-- 学生视角 -->
+  <block wx:if="{{role === 'student'}}">
+    <view class="card row between">
+      <view>
+        <view>{{watched ? '已达到观看标准' : '未达到观看标准'}}</view>
+        <view class="muted">{{watched ? '老师可以看到你的观看记录' : '累计播放达到 80% 后记录观看，奖励 +2 积分'}}</view>
+        <view class="muted" wx:if="{{reporting}}">正在记录观看…</view>
+        <view class="watch-error" wx:if="{{watchError}}">{{watchError}}</view>
+        <view class="watch-retry" wx:if="{{watchError && !reporting}}" bindtap="retryWatch">重试记录观看</view>
+      </view>
+      <view class="like-box" bindtap="toggleLike">
+        <view class="heart {{liked ? 'on' : ''}} like-icon">{{liked ? '♥' : '♡'}}</view>
+        <view class="muted">{{liked ? '已点赞' : '点赞'}}</view>
+      </view>
+    </view>
+  </block>
+
+  <score-pop id="scorePop" />
+
+  <!-- 老师视角 -->
+  <block wx:if="{{role === 'teacher'}}">
+    <view class="card">
+      <view class="row between">
+        <view class="card-title" style="margin-bottom:0">观看情况</view>
+        <view class="muted">分发范围：{{targetText}}</view>
+      </view>
+      <view class="divider"></view>
+      <view class="watch-line">已看 {{watchCount}} 人 · 分发 {{targetCount}} 人 · 点赞 {{likeCount}} 人</view>
+      <view class="watch-group">
+        <view class="muted" style="margin-bottom:12rpx">已看</view>
+        <view class="empty" wx:if="{{!hasTargets}}">还没有学生，学生登记后会显示观看情况</view>
+        <view class="empty" wx:elif="{{!watchedNames.length}}">还没有学生观看</view>
+        <text class="name-chip watched" wx:for="{{watchedNames}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="watch-group">
+        <view class="muted" style="margin-bottom:12rpx">未看</view>
+        <view class="empty" wx:if="{{!hasTargets}}">还没有学生，学生登记后会显示观看情况</view>
+        <view class="empty" wx:elif="{{!unwatchedNames.length}}">全部学生都已观看</view>
+        <text class="name-chip" wx:for="{{unwatchedNames}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+  </block>
+</view>

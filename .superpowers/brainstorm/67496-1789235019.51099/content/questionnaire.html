@@ -1,0 +1,93 @@
+<h2>待客户确认信息清单</h2>
+<p class="subtitle">共 7 组、22 个问题。下面每一组都能单方面决定一部分技术方案，所以需要先问清楚再动手。</p>
+
+<div class="section">
+  <div class="label">① 人和规模</div>
+  <div class="mockup"><div class="mockup-body">
+    <ul>
+      <li>几位老师用？只一位，还是琴行/工作室多位老师？</li>
+      <li>学生总数？在一个班还是分多个班？</li>
+      <li>学生年龄层：儿童 / 成人 / 混合？</li>
+      <li>有没有陪练家长这个角色？</li>
+    </ul>
+    <p class="subtitle">→ 决定：要不要做多教师/多班级权限体系，界面走童趣还是简洁风</p>
+  </div></div>
+</div>
+
+<div class="section">
+  <div class="label">② 课上传送 · 技法视频</div>
+  <div class="mockup"><div class="mockup-body">
+    <ul>
+      <li>老师拍完视频"发给学生"，是发给全班还是指定的几个学生？</li>
+      <li>一个技法视频多长？（30 秒 / 1–3 分钟 / 更长）</li>
+      <li>一次课大概产生几条？</li>
+      <li>视频怎么归类？按技法名 / 按曲目 / 按难度级别？</li>
+      <li>学生看过要留痕吗（老师想知道"他到底看没看"）？</li>
+    </ul>
+    <p class="subtitle">→ 决定：视频存储与转码成本、内容库结构、已读回执要不要做</p>
+  </div></div>
+</div>
+
+<div class="section">
+  <div class="label">③ 课下打卡 · 学生练琴视频</div>
+  <div class="mockup"><div class="mockup-body">
+    <ul>
+      <li>学生每天大概传几条、每条多长？</li>
+      <li>是每天必须交，还是老师按周布置任务？</li>
+      <li>视频由谁拍：家长拍 / 学生自己拍 / 大龄学生自己拍？</li>
+      <li>要不要卡截止时间（比如当天 22:00 前）？</li>
+    </ul>
+    <p class="subtitle">→ 决定：单个视频大小上限、上传流程复杂度、提醒推送策略</p>
+  </div></div>
+</div>
+
+<div class="section">
+  <div class="label">④ 老师如何反馈</div>
+  <div class="mockup"><div class="mockup-body">
+    <ul>
+      <li>反馈形式：给几分 / 打勾"已看" / 写文字评语 / 语音评语 / 老师也回一段示范视频？</li>
+      <li>评语是公开给全班看，还是只有该学生自己能看到？</li>
+      <li>有没有必要让学生看到自己"连续打卡多少天"？</li>
+    </ul>
+    <p class="subtitle">→ 决定：数据结构复杂度和开发工作量（语音/回视频是成本最高的一项）</p>
+  </div></div>
+</div>
+
+<div class="section">
+  <div class="label">⑤ 现在用的小程序，到底哪里不行</div>
+  <div class="mockup"><div class="mockup-body">
+    <ul>
+      <li>具体卡在哪一步？老师登录不了 / 传不上去 / 传了学生收不到？</li>
+      <li>有没有联系过原开发者，能不能改？（能改就不用重做）</li>
+      <li>有没有哪个用过的 App 或小程序，是"就要这种感觉"的？截图最好</li>
+    </ul>
+    <p class="subtitle">→ 决定：是新做一个，还是在原方案上补功能</p>
+  </div></div>
+</div>
+
+<div class="section">
+  <div class="label">⑥ 钱和时间</div>
+  <div class="mockup"><div class="mockup-body">
+    <ul>
+      <li>能接受的年费区间：0 元 / 200 元内 / 500 元内 / 更高？</li>
+      <li>希望多久能用上：1 个月内 / 1–2 个月 / 不着急？</li>
+      <li>有没有已经买好的服务器或域名？</li>
+      <li>小程序主体是个人还是企业/个体户？<b>（这项最容易卡住，见下方说明）</b></li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="section">
+  <div class="label">⑦ 必须说清楚的两条平台限制</div>
+  <div class="mockup">
+    <div class="mockup-header">这两条会直接改变需求，必须让客户知情后再定方案</div>
+    <div class="mockup-body">
+      <h3>限制一：视频不能存在小程序里，必须存在云上</h3>
+      <p>微信小程序本身不提供视频存储。课上分解视频 + 学生每天打卡视频都要放进对象存储（微信云开发或自建云服务器）。云开发有免费额度，超出后按存储量和播放流量计费，用的人多了一年几十到几百元。这部分钱省不掉。</p>
+      <h3>限制二：没有企业/个体户主体，做不了"学生上传视频"</h3>
+      <p>微信规定：涉及用户上传内容的小程序，个人主体很多接口用不了（内容安全校验等），基本走不通。而 <b>教育类目本身也只对企业/个体户/政府等非个人主体开放</b>。所以要么用个体户或公司主体注册（个体户营业执照即可），要么改用"企业微信 + 外部群"这类替代方案。这条必须最先确认。</p>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle">文字版清单在聊天窗口里，可直接复制发给客户 👉</p>

@@ -1,0 +1,72 @@
+<view class="card">
+  <view class="card-title">视频信息（本批统一设置）</view>
+  <view class="field">
+    <view class="field-label">标题</view>
+    <input class="input" placeholder="选填，未填使用技法＋序号" value="{{title}}" disabled="{{submitting}}" bindinput="onTitle" />
+  </view>
+  <view class="field row">
+    <view class="field-label grow">技法归类</view>
+    <picker range="{{techniques}}" value="{{techniqueIndex}}" disabled="{{submitting}}" bindchange="onTechnique">
+      <view class="picker-value">{{techniques[techniqueIndex]}} ›</view>
+    </picker>
+  </view>
+  <view class="field" wx:if="{{techniqueIndex === techniques.length - 1}}">
+    <input class="input" placeholder="自定义技法（最多20字）" maxlength="20" value="{{customTechnique}}" disabled="{{submitting}}" bindinput="onCustomTechnique" />
+  </view>
+  <view class="field row">
+    <view class="field-label grow">关联曲目</view>
+    <picker range="{{tracks}}" value="{{trackIndex}}" disabled="{{submitting}}" bindchange="onTrack">
+      <view class="picker-value">{{tracks[trackIndex]}} ›</view>
+    </picker>
+  </view>
+  <view class="field" wx:if="{{trackIndex === tracks.length - 1}}">
+    <input class="input" placeholder="自定义曲目（最多50字）" maxlength="50" value="{{customTrack}}" disabled="{{submitting}}" bindinput="onCustomTrack" />
+  </view>
+  <view class="field row">
+    <view class="field-label grow">上课日期</view>
+    <picker mode="date" value="{{date}}" disabled="{{submitting}}" bindchange="onDate">
+      <view class="picker-value">{{date}} ›</view>
+    </picker>
+  </view>
+  <view class="field row" bindtap="chooseVideo">
+    <view class="field-label grow">视频文件</view>
+    <view class="picker-value">{{choosing ? '准备中…' : '选择视频'}}（{{queue.length}}/9） ›</view>
+  </view>
+</view>
+
+<view class="card">
+  <view class="card-title">发给谁</view>
+  <view class="targets">
+    <view class="target {{targetType === 'all' ? 'target-on' : ''}}" data-type="all" bindtap="setTarget">全班学生</view>
+    <view class="target {{targetType === 'part' ? 'target-on' : ''}}" data-type="part" bindtap="setTarget">指定学生</view>
+  </view>
+  <view class="divider" wx:if="{{targetType === 'part'}}"></view>
+  <view class="students" wx:if="{{targetType === 'part'}}">
+    <view class="student-chip {{checked[item.id] ? 'chip-checked' : ''}}" wx:for="{{students}}" wx:key="id" data-id="{{item.id}}" bindtap="toggleStudent">{{item.name}}</view>
+  </view>
+</view>
+
+<view class="card" wx:if="{{queue.length}}">
+  <view class="card-title">上传队列</view>
+  <view class="queue-item" wx:for="{{queue}}" wx:key="id">
+    <view class="row between">
+      <view class="queue-title grow">{{item.title}}</view>
+      <view class="queue-status {{item.status === 'failed' ? 'queue-error' : ''}}">{{item.statusText}}</view>
+    </view>
+    <view class="muted">{{item.durationSec}} 秒 · 上传进度 {{item.progress}}%</view>
+    <progress percent="{{item.progress}}" stroke-width="3" activeColor="#8C3B2E" backgroundColor="#F5F0E6" />
+    <view class="queue-error" wx:if="{{item.error}}">{{item.error}}</view>
+    <view class="muted" wx:if="{{item.retryHint}}">{{item.retryHint}}</view>
+    <view class="queue-actions" wx:if="{{!submitting && !choosing}}">
+      <view class="queue-action" wx:if="{{item.status === 'ready' || item.status === 'uploaded'}}" data-id="{{item.id}}" bindtap="retryItem">发布此条</view>
+      <view class="queue-action" wx:if="{{item.status === 'failed'}}" data-id="{{item.id}}" bindtap="retryItem">重试此条</view>
+      <view class="queue-action" data-id="{{item.id}}" bindtap="removeItem">移除</view>
+    </view>
+  </view>
+</view>
+
+<view class="submit-wrap">
+  <view class="btn-primary" bindtap="submit" hover-class="btn-primary">{{submitting ? '本批发布中…' : '发布待完成视频'}}</view>
+  <view class="muted upload-tip">每批最多9条，选择后自动上传；失败可逐条重试</view>
+  <view class="muted upload-tip">视频自动压缩；超过1分钟请先拍好再从相册选择</view>
+</view>

@@ -1,0 +1,65 @@
+<view wx:if="{{sub}}">
+  <view class="card row">
+    <view class="avatar">{{sub.studentName[0]}}</view>
+    <view class="grow sub-info">
+      <view class="sub-name">{{sub.studentName}} <text class="muted">{{sub.note}}</text><text class="late-tag" wx:if="{{sub.late}}">迟交</text></view>
+      <view class="muted">{{sub.date}} · 时长 {{sub.duration}}</view>
+    </view>
+    <view class="like-btn" bindtap="toggleLike">
+      <view class="heart {{liked ? 'on' : ''}} like-icon">{{liked ? '♥' : '♡'}}</view>
+      <view class="muted">{{liked ? '已点赞' : '点赞'}}</view>
+    </view>
+  </view>
+
+  <view class="video-wrapper">
+    <video wx:if="{{sub.fileID && sub.fileIDUrl}}" class="player" src="{{sub.fileIDUrl}}" show-center-play-btn object-fit="contain"></video>
+    <view wx:else class="fake-video">
+      <view class="muted">{{!sub.fileID ? '视频已按保留规则清理，点评仍可查看' : '视频暂不可播放，点评仍可查看，请返回重试'}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">打星</view>
+    <view class="rating-row">
+      <text class="star rating-star {{rating >= n ? 'on' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:for-item="n" wx:key="*this" data-n="{{n}}" bindtap="setRating">★</text>
+      <text class="muted rating-text">{{['未评分','还需加油','有进步','不错','很好','非常好'][rating]}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">文字评语</view>
+    <textarea class="text-input" placeholder="请输入评语内容（选填）" 
+      value="{{textComment}}" 
+      bindinput="onTextInput"
+      maxlength="500"
+      auto-height
+      show-confirm-bar="{{false}}"></textarea>
+    <view class="muted text-tip">最多 500 字</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">语音评语</view>
+    <view class="voice-row" wx:if="{{voiceDuration && !recording}}">
+      <view class="voice-bubble" bindtap="playVoice">{{playing ? '停止播放' : '播放语音'}} {{voiceDuration}}″</view>
+      <view class="muted voice-del" bindtap="deleteVoice">删除重录</view>
+    </view>
+    <view class="record-btn {{recording ? 'recording' : ''}}"
+      bindtouchstart="startRecord" bindtouchend="stopRecord" bindtouchcancel="stopRecord">
+      {{recording ? '正在录音，松开结束' : (voiceDuration ? '已录制，可长按重录' : '按住说话')}}
+    </view>
+    <view class="muted record-tip">最长 60 秒；保留原语音可直接修改星级或文字</view>
+  </view>
+
+  <view class="card row between">
+    <view>
+      <view>评语公开</view>
+      <view class="muted">{{visibility === 'public' ? '全班学生都能看到这条评语' : '只有 ' + sub.studentName + ' 自己能看到'}}</view>
+    </view>
+    <switch checked="{{visibility === 'public'}}" color="#8C3B2E" bindchange="setVisibility" />
+  </view>
+
+  <view class="submit-wrap">
+    <view class="muted" wx:if="{{error}}">{{error}} · 文字和录音保留，可重试</view>
+    <view class="btn-primary" bindtap="submit">{{submitting ? '提交中…' : (error ? '重试提交点评' : '提交点评')}}</view>
+  </view>
+</view>

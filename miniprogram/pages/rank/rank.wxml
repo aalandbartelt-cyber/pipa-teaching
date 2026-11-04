@@ -1,0 +1,36 @@
+<view class="rank-hero">
+  <view class="rank-hero-title">学生排行榜</view>
+  <view class="rank-hero-sub">每日首次打卡+10分 | 任务按提交条数另计 | 完整观看1个视频+2分</view>
+  <view class="tabs">
+    <view class="tab {{activeTab === item.key ? 'tab-on' : ''}}" wx:for="{{tabs}}" wx:key="key" data-key="{{item.key}}" bindtap="pickTab">{{item.label}}</view>
+  </view>
+</view>
+
+<view class="card muted" wx:if="{{error}}">{{error}}<text bindtap="onShow"> · 点击重试</text></view>
+<view class="podium-wrap">
+  <view class="pod pod-{{item.place}} {{item.id === userId ? 'pod-me' : ''}}" wx:for="{{podium}}" wx:key="id">
+    <image wx:if="{{item.place === 1}}" class="pod-crown" src="/assets/crown.png" mode="aspectFit" />
+    <view class="pod-avatar pod-avatar-{{item.place}}">
+      {{item.name[0]}}
+      <view class="pod-badge badge-{{item.place}}">{{item.place}}</view>
+    </view>
+    <view class="pod-name">{{item.name}}<text class="me-tag" wx:if="{{item.id === userId}}">我</text></view>
+    <view class="pod-score">{{item.value}}<text class="pod-unit">{{unit}}</text></view>
+    <view class="pod-step step-{{item.place}}"></view>
+  </view>
+</view>
+
+<view class="card rank-list">
+  <view class="row between rank-list-head">
+    <view class="card-title" style="margin-bottom:0">全部排名</view>
+    <view class="muted">共 {{list.length}} 人</view>
+  </view>
+  <view class="divider"></view>
+  <view class="rank-row {{item.id === userId ? 'rank-me' : ''}}" wx:for="{{list}}" wx:key="id">
+    <view class="rank-no {{item.rank <= 3 ? 'rank-no-top' : ''}}">{{item.rank}}</view>
+    <view class="avatar avatar-sm">{{item.name[0]}}</view>
+    <view class="grow rank-name">{{item.name}}<text class="me-tag" wx:if="{{item.id === userId}}">我</text></view>
+    <view class="rank-value">{{item.value}}<text class="rank-unit">{{unit}}</text></view>
+  </view>
+  <view class="empty" wx:if="{{!list.length}}">还没有学生上榜，快去打卡吧</view>
+</view>

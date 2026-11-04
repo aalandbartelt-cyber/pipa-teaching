@@ -1,0 +1,47 @@
+<view class="card muted" wx:if="{{error}}">{{error}}<text class="retry-link" bindtap="load"> · 点击重试</text></view>
+
+<block wx:if="{{sub}}">
+  <view class="card">
+    <view class="row between">
+      <view class="card-title" style="margin-bottom:0">本次提交的作业</view>
+      <view class="muted">{{sub.date}}<text class="late-tag" wx:if="{{sub.late}}">迟交</text></view>
+    </view>
+    <view class="divider"></view>
+    <view class="task-name">{{task ? task.title : '作业信息不可用（任务可能已删除）'}}</view>
+    <view class="muted" wx:if="{{task && task.deadline}}">截止 {{task.deadline}}</view>
+    <view class="muted task-req" wx:if="{{task && task.requirement}}">{{task.requirement}}</view>
+    <view class="detail-btn" wx:if="{{task}}" bindtap="openTaskDetail">查看作业详情 ›</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">我的提交</view>
+    <view class="kv"><text class="muted kv-label">练习时长</text><text>{{sub.duration}}</text></view>
+    <view class="kv" wx:if="{{sub.note}}"><text class="muted kv-label">备注</text><text>{{sub.note}}</text></view>
+    <view class="kv"><text class="muted kv-label">提交时间</text><text>{{sub.date}}</text></view>
+    <video class="sub-video" wx:if="{{sub.fileIDUrl}}" src="{{sub.fileIDUrl}}" object-fit="contain"></video>
+    <view class="muted cleanup-tip" wx:else>视频已按保留规则清理，点评仍可查看</view>
+  </view>
+
+  <view class="card">
+    <view class="row between">
+      <view class="card-title" style="margin-bottom:0">老师点评</view>
+      <view class="muted" wx:if="{{sub.status === 'read'}}">{{sub.visibility === 'public' ? '公开' : '仅自己可见'}}</view>
+    </view>
+    <view class="divider"></view>
+    <block wx:if="{{sub.status === 'read'}}">
+      <view class="stars">
+        <text class="star {{sub.rating >= n ? 'on' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:for-item="n" wx:key="*this">★</text>
+        <text class="heart {{sub.likedByTeacher ? 'on' : ''}}" wx:if="{{sub.likedByTeacher}}"> ♥</text>
+      </view>
+      <view class="voice-play" wx:if="{{sub.voiceDuration}}" bindtap="playVoice">{{playing ? '❚❚ 正在播放' : '▶ 语音评语 ' + sub.voiceDuration + '″'}}</view>
+      <view class="review-text" wx:if="{{sub.textComment}}">{{sub.textComment}}</view>
+      <view class="muted" wx:if="{{!sub.voiceDuration && !sub.textComment}}">老师已评分，未留下文字或语音评语</view>
+    </block>
+    <view class="empty" wx:else>
+      <image class="empty-logo" src="/assets/pipa-logo.png" mode="aspectFit" />
+      <text>老师还没点评，先继续练习吧</text>
+    </view>
+  </view>
+</block>
+
+<task-detail task="{{detailTask}}" show-submit="{{false}}" bind:close="closeTaskDetail" />
